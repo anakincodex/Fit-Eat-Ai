@@ -1,8 +1,6 @@
 import { useState, useCallback } from "react"
 import Topbar from "./Topbar"
-
-const USDA_API_KEY = "OeSf6zWCc7Sxvorpm2TqHPQISqvJKRgjQdd57UDc" 
-const USDA_SEARCH = "https://api.nal.usda.gov/fdc/v1/foods/search"
+import { supabase } from "../../lib/supabase"
 
 const NUTRIENT_IDS = {
   calories: 1008,
@@ -177,12 +175,13 @@ export default function NutritionPage({ navigate, logout }) {
     setError(null)
     setSearched(true)
     try {
-      const res = await fetch(`${USDA_SEARCH}?query=${encodeURIComponent(q)}&pageSize=12&api_key=${USDA_API_KEY}`)
-      if (!res.ok) throw new Error("USDA API error")
-      const data = await res.json()
+      const { data, error } = await supabase.functions.invoke("usda-proxy", {
+        body: { query: q, pageSize: 12 },
+      })
+      if (error) throw error
       setResults(data.foods || [])
-    } catch (err) {
-      setError("Could not fetch nutrition data. Check your connection or API key.")
+    } catch {
+      setError("Could not fetch nutrition data right now.")
     } finally {
       setLoading(false)
     }

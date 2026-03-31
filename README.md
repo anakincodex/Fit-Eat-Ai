@@ -1,16 +1,60 @@
-# React + Vite
+# Fit Eat AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite frontend that uses:
 
-Currently, two official plugins are available:
+- Supabase for auth/database
+- USDA FoodData Central API for nutrition lookups
+- Supabase Edge Function for FatSecret proxy
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Local setup
 
-## React Compiler
+1. Install dependencies:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+```
 
-## Expanding the ESLint configuration
+2. Create a local env file from the template:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+cp .env.example .env.local
+```
+
+3. Fill in values in `.env.local`:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
+
+4. Run locally:
+
+```bash
+npm run dev
+```
+
+## Deploy on Vercel
+
+1. Import this repo in Vercel.
+2. Build command: `npm run build`
+3. Output directory: `dist`
+4. In Project Settings -> Environment Variables, add:
+
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
+
+5. Redeploy after adding vars.
+
+## Supabase Edge Function secrets
+
+USDA and FatSecret credentials are used by Supabase Edge Functions and should be stored in Supabase secrets, not in Vercel frontend vars:
+
+- `USDA_API_KEY`
+- `FATSECRET_CLIENT_ID`
+- `FATSECRET_CLIENT_SECRET`
+
+Use Supabase CLI to set them before deploying functions:
+
+```bash
+supabase secrets set USDA_API_KEY=your-usda-key FATSECRET_CLIENT_ID=your-fatsecret-id FATSECRET_CLIENT_SECRET=your-fatsecret-secret
+supabase functions deploy usda-proxy
+supabase functions deploy fatsecret-proxy
+```
