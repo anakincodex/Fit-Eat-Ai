@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined');
+
+:root {
+  --blue: #233C4B;
+  --orange: #FF7D2D;
+  --yellow: #FAC846;
+  --green: #A0C382;
+  --teal: #5F9B8C;
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --text: #233C4B;
+  --muted: #6b7a86;
+}
+
+* {
+  font-family: 'Saira', system-ui, sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1 { font-weight: 700; letter-spacing: -0.02em; font-size: 36px; margin-bottom: 10px; color: var(--blue); }
+h2 { font-weight: 600; font-size: 24px; margin-bottom: 10px; color: var(--blue); }
+h3 { font-weight: 600; }
+p, td, th, span { font-weight: 400; }
+
+.btn {
+  background: var(--orange);
+  color: white;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: 'Saira', sans-serif;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: #ff934d;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+input, select {
+  font-family: 'Saira', sans-serif;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border: 2px solid var(--teal) !important;
+  box-shadow: 0 0 0 3px rgba(95, 155, 140, 0.1);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
